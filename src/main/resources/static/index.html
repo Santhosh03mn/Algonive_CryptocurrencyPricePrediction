@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypto Price Prediction (LSTM)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="bg-animation"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="page-wrapper">
+    <header class="hero card-3d">
+        <div class="hero-text">
+            <h1>Cryptocurrency Price Prediction</h1>
+            <p>
+                LSTM-based time series forecasting for Bitcoin (BTC-USD).
+                Explore historical prices, evaluation metrics, and future projections in an animated dashboard.
+            </p>
+        </div>
+        <div class="hero-orb"></div>
+    </header>
+
+    <main class="grid">
+        <section class="card card-3d">
+            <h2>Model Overview</h2>
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-label">Symbol</span>
+                    <span id="metric-symbol" class="metric-value">BTC-USD</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Last Close Price</span>
+                    <span id="metric-last-price" class="metric-value">–</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">RMSE</span>
+                    <span id="metric-rmse" class="metric-value">–</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">MAE</span>
+                    <span id="metric-mae" class="metric-value">–</span>
+                </div>
+            </div>
+
+            <div class="metrics-range">
+                <div class="metric">
+                    <span class="metric-label">Train Range</span>
+                    <span id="metric-train-range" class="metric-value-small">–</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Test Range</span>
+                    <span id="metric-test-range" class="metric-value-small">–</span>
+                </div>
+            </div>
+        </section>
+        <section class="card card-3d">
+            <h2>Price Chart & Forecast</h2>
+
+            <div class="chart-container">
+                <canvas id="priceChart" height="210"></canvas>
+            </div>
+
+            <form id="forecast-form" class="forecast-form">
+                <div class="field">
+                    <label>Forecast Horizon (days)</label>
+                    <input type="number" id="forecast-days" min="1" max="90" value="30">
+                </div>
+                <button type="submit" class="btn-primary">Update Forecast</button>
+                <span id="forecast-status" class="form-status"></span>
+            </form>
+
+            <div id="forecast-summary" class="result card-3d hidden">
+                <h3>Forecast Summary</h3>
+                <p class="result-label">First Forecast Day:</p>
+                <p id="forecast-first" class="result-prob"></p>
+                <p class="result-label">Last Forecast Day:</p>
+                <p id="forecast-last" class="result-prob"></p>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
